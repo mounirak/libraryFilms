@@ -1,0 +1,684 @@
+body {
+  background-image: linear-gradient(130deg, #1A1265, #3A3278);
+  font-family: 'Combo', sans-serif;
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: #EBEBDF;
+  padding: 3rem 0;
+  text-align: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  color: #1A1265;
+}
+
+.header h1 {
+  font-size: 3.5em;
+  color: #1A1265;
+  margin: 0;
+  letter-spacing: 1px;
+  font-weight: 900;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.bnt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.bnt input {
+  background-image: linear-gradient(to bottom, #EBEBDF, #D0D0C0);
+  border: none;
+  outline: none;
+  font-size: 2em;
+  margin: 20px 0;
+  padding: 12px 24px;
+  border-radius: 10px;
+  color: #1A1265;
+  cursor: pointer;
+  font-family: 'Delius Swash Caps', sans-serif;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.bnt input:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background-image: linear-gradient(to bottom, #E0E0D0, #C0C0B0);
+}
+
+.bnt input:active {
+  transform: translateY(1px);
+}
+
+.bnt button {
+  font-size: 2em;
+  background-color: transparent;
+  color: #EBEBDF;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 10px;
+}
+
+.bnt button:hover {
+  transform: scale(1.15);
+  color: #FFFFFF;
+}
+.bnt input::placeholder {
+  font-size: 0.9em; 
+  color: #1A1265;
+  opacity: 70%;
+}
+@media (max-width: 600px) {
+  .header h1 {
+      font-size: 2.2em;
+  }
+  
+  .bnt {
+      flex-direction: column;
+      gap: 10px;
+  }
+  
+  .bnt input {
+      font-size: 1.2em;
+      width: 100%;
+  }
+}
+/* Main movie card container */
+.pmovi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #EBEBDF; /* Using your preferred color */
+  width: 600px;
+  margin: 2rem auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(26, 18, 101, 0.2); /* Using your dark blue color */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pmovi:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(26, 18, 101, 0.3);
+}
+
+.pmovi img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  object-fit: cover;
+  aspect-ratio: 2/3; 
+}
+
+.movie-info {
+  width: 100%;
+  color: #1A1265; /* Your dark blue color */
+  font-family: 'Arial', sans-serif;
+}
+
+.movie-title {
+  font-size: 2.2rem;
+  margin: 0 0 10px 0;
+  color: #1A1265;
+  font-weight: 700;
+}
+
+.movie-year {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Meta information line */
+.movie-meta {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Genre tags */
+.movie-genre {
+  display: inline-block;
+  background-color: #1A1265;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.movie-plot {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  text-align: left;
+  padding: 0 10px;
+}
+
+/* Details section */
+.movie-details {
+  text-align: left;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.movie-details p {
+  margin: 8px 0;
+}
+
+.movie-ratings {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.rating-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.rating-badge.imdb {
+  background-color: #f5c518;
+  color: #000;
+}
+
+.rating-badge.rotten {
+  background-color: #fa320a;
+  color: white;
+}
+
+/* Star icon */
+.fa-star {
+  color: #f5c518; 
+  margin-right: 5px;
+}
+/* Media Grid Layout */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Small Card Styles */
+.small-card {
+  background: rgba(235, 235, 223, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.small-card:hover {
+  transform: scale(1.05);
+}
+
+.card-poster {
+  position: relative;
+  padding-top: 150%;
+  overflow: hidden;
+}
+
+.card-poster img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(26, 18, 101, 0.9);
+  color: #EBEBDF;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.card-info {
+  padding: 10px;
+  color: #EBEBDF;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  color: rgba(235, 235, 223, 0.7);
+}
+
+.card-rating {
+  color: #F5C518;
+}
+
+/* Movie Detail View */
+.movie-detail {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  color: #EBEBDF;
+}
+
+.detail-poster {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.detail-poster img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(26, 18, 101, 0.9);
+  color: #EBEBDF;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.detail-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #EBEBDF;
+}
+
+.detail-header h2 span {
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.detail-badge {
+  background: rgba(26, 18, 101, 0.9);
+  color: #EBEBDF;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.detail-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.rating {
+  color: #F5C518;
+  font-weight: bold;
+}
+
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.genre-tags span {
+  background: rgba(26, 18, 101, 0.5);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.detail-plot {
+  margin-bottom: 20px;
+}
+
+.detail-plot h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+}
+
+.detail-plot p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.detail-info {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Loading States */
+.loading, .no-results, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  color: #EBEBDF;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.loading i, .no-results i, .error i {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+/* Responsive Adjustments */
+@media (min-width: 768px) {
+  .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+  }
+  
+  .movie-detail {
+      flex-direction: row;
+      gap: 30px;
+  }
+  
+  .detail-poster {
+      width: 300px;
+      margin-bottom: 0;
+  }
+  
+  .detail-poster img {
+      max-height: none;
+      height: 100%;
+  }
+}
+/* Add these to your existing CSS */
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardHover {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1.03); }
+}
+
+/* Media Grid Layout with Animation */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 25px;
+  padding: 30px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Small Card Styles with Enhanced Animation */
+.small-card {
+  background: rgba(235, 235, 223, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  padding-bottom: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(235, 235, 223, 0.1);
+}
+
+/* Delay animations for each card */
+.small-card:nth-child(1) { animation-delay: 0.1s; }
+.small-card:nth-child(2) { animation-delay: 0.2s; }
+.small-card:nth-child(3) { animation-delay: 0.3s; }
+/* Continue this pattern or use a loop in production */
+
+.small-card:hover {
+  animation: cardHover 0.3s ease forwards;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(235, 235, 223, 0.3);
+  z-index: 10;
+}
+
+.card-poster {
+  position: relative;
+  padding-top: 150%;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card-poster img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.small-card:hover .card-poster img {
+  transform: scale(1.1);
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(26, 18, 101, 0.9);
+  color: #EBEBDF;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.small-card:hover .card-badge {
+  background: rgba(58, 50, 120, 0.9);
+  transform: scale(1.1);
+}
+
+.card-info {
+  padding: 15px 10px 5px;
+  color: #EBEBDF;
+  transition: all 0.3s ease;
+}
+
+.small-card:hover .card-info {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 5px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  color: rgba(235, 235, 223, 0.8);
+  padding: 0 2px;
+}
+
+.card-rating {
+  color: #F5C518;
+  font-weight: bold;
+}
+
+/* Enhanced Detail View Padding */
+.movie-detail {
+  padding: 30px;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.detail-content {
+  padding: 20px 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 15px;
+      padding: 20px;
+  }
+  
+  .movie-detail {
+      padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      padding: 15px;
+  }
+  
+  .card-info {
+      padding: 10px 8px 5px;
+  }
+  
+  .card-title {
+      font-size: 0.85rem;
+  }
+}
+/* Enhanced Card Animations */
+.small-card {
+  /* Previous styles... */
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.small-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-poster {
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+}
+
+.small-card:hover .card-poster {
+  transform: rotateX(5deg);
+}
+
+/* Glow effect for different types */
+.small-card.film-card:hover {
+  box-shadow: 0 10px 20px rgba(235, 235, 223, 0.2);
+}
+
+.small-card.anime-card:hover {
+  box-shadow: 0 10px 20px rgba(255, 50, 50, 0.2);
+}
+
+.small-card.series-card:hover {
+  box-shadow: 0 10px 20px rgba(50, 150, 255, 0.2);
+}
+
+/* Loading Animation */
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.loading i {
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+/* Badge Colors by Type */
+.card-badge.film {
+  background: linear-gradient(135deg, #1A1265, #3A3278);
+}
+
+.card-badge.anime {
+  background: linear-gradient(135deg, #FF4E50, #F9D423);
+  color: #1A1265;
+}
+
+.card-badge.series {
+  background: linear-gradient(135deg, #00B4DB, #0083B0);
+}
+
+/* Responsive Grid Adjustments */
+@media (min-width: 1200px) {
+  .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 15px;
+      padding: 15px;
+  }
+  
+  .card-title {
+      font-size: 0.8rem;
+  }
+  
+  .card-badge {
+      font-size: 0.6rem;
+      padding: 3px 8px;
+  }
+}
